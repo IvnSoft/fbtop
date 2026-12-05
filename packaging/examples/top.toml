@@ -1,0 +1,16 @@
+# Top processes by CPU, with signal buttons (gated behind the PAM unlock).
+type = "top"
+# title = "SERVICES"          # optional; overrides the default panel title
+
+[top]
+# Filters match the process name (comm) as glob patterns: a bare name is
+# exact, "*" / "?" are wildcards, so "*worker*" is substring and "python*"
+# a prefix. Same syntax for disks/net/sensors filters.
+# hide_kernel = true              # skip kernel threads ([kworker] etc.); default true
+# hide = ["chronyd", "*worker*"]  # drop matching processes
+# only = ["nginx", "postgres*"]   # track ONLY these, a dedicated service tracker
+[grid]
+x = 15
+y = 0
+w = 7
+h = 9

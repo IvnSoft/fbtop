@@ -1,0 +1,27 @@
+# HTTP data via the exec widget, no native http source needed, since exec
+# already runs any shell. This polls a URL and extracts a field. Requires
+# curl (and jq for JSON APIs); both are ubiquitous. Replace the URL/filter
+# with your endpoint (Prometheus, a REST health check, another host's stats).
+#
+# Two styles:
+#
+# 1) Plain number (tier-1 protocol), e.g. a Prometheus gauge:
+#      cmd = "curl -sf http://node.example:9100/metrics | awk '/^node_load1 /{print $2}'"
+#
+# 2) JSON protocol (tier-2), build {value,text,state} from an API with jq:
+type = "exec"
+
+[exec]
+cmd = """curl -sf --max-time 3 http://127.0.0.1:9100/metrics \
+  | awk '/^node_memory_MemAvailable_bytes /{a=$2} /^node_memory_MemTotal_bytes /{t=$2} \
+    END{if(t>0){p=(1-a/t)*100; s=(p>90?"danger":p>75?"warn":"good"); \
+    printf "{\\"value\\": %.0f, \\"text\\": \\"%.0f%% mem\\", \\"state\\": \\"%s\\"}", p, p, s}}'"""
+interval_ms = 5000
+title = "REMOTE MEM"
+render = "bar"
+
+[grid]
+x = 8
+y = 10
+w = 7
+h = 4

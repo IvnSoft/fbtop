@@ -1,0 +1,17 @@
+# Example exec plugin using the JSON protocol (tier 2). The script prints one
+# flat JSON object: value drives the bar length + history, text is the readout,
+# state ("good"/"warn"/"danger") forces the bar color regardless of thresholds.
+# Here: root filesystem usage %, state chosen by the script.
+type = "exec"
+
+[exec]
+cmd = "df --output=pcent / | awk 'NR==2{gsub(/%/,\"\",$1); s=($1>90?\"danger\":$1>75?\"warn\":\"good\"); printf \"{\\\"value\\\": %d, \\\"text\\\": \\\"%d%% /\\\", \\\"state\\\": \\\"%s\\\"}\", $1, $1, s}'"
+interval_ms = 5000
+title = "ROOT FS"
+render = "bar"
+
+[grid]
+x = 8
+y = 10
+w = 7
+h = 4

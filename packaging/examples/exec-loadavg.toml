@@ -1,0 +1,17 @@
+# Example exec-plugin widget: 1-minute load average as a percentage of the
+# core count. Drop this into /etc/fbtop/widgets/ and it appears, no code,
+# no restart of anything but fbtop. The command is any shell; it prints a
+# number on the first line and optional display text on the second.
+type = "exec"
+
+[exec]
+cmd = "awk -v n=$(nproc) '{p=$1/n*100; printf \"%.0f\\n%.2f load (1m)\\n\", p, $1}' /proc/loadavg"
+interval_ms = 2000
+title = "LOAD"
+render = "graph"
+
+[grid]
+x = 0
+y = 9
+w = 7
+h = 4

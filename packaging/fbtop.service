@@ -1,0 +1,33 @@
+# fbtop on a dedicated VT (tty8). Install via packaging/install.sh, or by
+# hand: copy to /etc/systemd/system/, then
+#   systemctl daemon-reload && systemctl enable --now fbtop
+# If tty8 is taken, change the number in all three places: --vt in ExecStart,
+# Conflicts=getty@tty8.service and TTYPath=/dev/tty8.
+[Unit]
+Description=fbtop framebuffer dashboard
+# Own the VT: stop any getty that might autospawn there, and order after the
+# login/getty setup so we take the console last.
+Conflicts=getty@tty8.service
+After=systemd-user-sessions.service getty.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/fbtop --vt 8 --config /etc/fbtop
+# Apply config/widget edits without a restart: SIGHUP rereads the widget files
+# and rebuilds the layout in place (a running terminal keeps its session).
+#   systemctl reload fbtop
+ExecReload=/bin/kill -HUP $MAINPID
+# always: keep the dashboard up across any exit; `systemctl stop` still stops it.
+Restart=always
+RestartSec=2
+# fbtop opens the DRM node and the VT itself; it runs as root for DRM master,
+# /dev/input access, and the process-signal actions (gated behind PAM).
+StandardOutput=journal
+StandardError=journal
+# Leave the console in text mode if the service stops unexpectedly.
+TTYPath=/dev/tty8
+TTYReset=yes
+TTYVTDisallocate=no
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+# Embedded terminal widget (needs libtsm at build time). A real shell on a
+# PTY, rendered as a cell grid. Glanceable while locked; click to focus, which
+# requires the PAM unlock (same gate as the signal buttons). F12 releases
+# focus. Mouse click/scroll go to the guest app when it enables mouse tracking.
+#
+# Optional [terminal].command: run a fixed command instead of an interactive
+# shell, e.g. leave `top` running with no auth needed (viewing is never gated;
+# only typing/focus is). Omit it for a normal shell.
+type = "terminal"
+
+[terminal]
+shell = "/bin/bash"
+# command = "top -d 2"    # uncomment to run top instead of a shell
+font_px = 14
+scrollback = 2000
+# hint = false           # hide the "(click to focus)" label (F12-to-release stays)
+
+[grid]
+x = 0
+y = 4
+w = 15
+h = 8

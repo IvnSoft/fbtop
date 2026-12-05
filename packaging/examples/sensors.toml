@@ -1,0 +1,14 @@
+# Temperatures from /sys/class/hwmon, one representative reading per chip.
+type = "sensors"
+
+[sensors]
+title = "SENSORS"
+max_c = 100
+interval_ms = 3000
+# show = ["Package id 0", "Package id 1"]   # only these labels (omit = all)
+# hide = ["tg3 #3", "tg3 #4"]               # exclude these labels
+[grid]
+x = 8
+y = 5
+w = 7
+h = 5

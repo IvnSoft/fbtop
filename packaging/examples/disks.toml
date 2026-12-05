@@ -1,0 +1,12 @@
+# Disk usage/activity. By default shows every real (non-network) filesystem.
+# Restrict with an include list, or drop specific mounts with hide.
+type = "disks"
+
+[disks]
+# mounts = ["/", "/var", "/tmp"]   # only these mount points (omit = all)
+# hide   = ["/boot/efi"]           # exclude these
+[grid]
+x = 15
+y = 9
+w = 7
+h = 5

@@ -1,0 +1,11 @@
+# Network throughput per interface (lo always skipped).
+type = "net"
+
+[net]
+# interfaces = ["eth0"]   # only these (omit = all non-lo)
+# hide       = ["docker0", "virbr0"]
+[grid]
+x = 8
+y = 0
+w = 7
+h = 5

@@ -1,0 +1,13 @@
+# fbtop PAM service, install as /etc/pam.d/fbtop.
+# Delegates to the distro's auth stack so fbtop's unlock reuses the operator's
+# normal password and inherits pam_faillock rate-limiting and authpriv logging.
+# Auth + account phases only; fbtop never opens a session.
+#
+# This template is for Fedora / RHEL / Rocky / Arch (which ship `system-auth`).
+# On DEBIAN and UBUNTU there is no system-auth, use common-auth/common-account:
+#     auth     include  common-auth
+#     account  include  common-account
+# packaging/install.sh detects this and writes the correct file automatically;
+# only hand-installers need to pick the right pair.
+auth     include  system-auth
+account  include  system-auth
